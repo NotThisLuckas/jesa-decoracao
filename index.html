@@ -197,7 +197,7 @@
     handleLogoFallback('logoFooter');
     const form = document.getElementById('formContato');
     const btnWhats = document.getElementById('btnWhats');
-    function buildMessage(){ const f = new FormData(form); const nome = f.get('nome')||''; const wa = f.get('whatsapp')||''; const email = f.get('email')||''; const tipo = f.get('tipo')||''; const data = f.get('data')||''; const msg = f.get('mensagem')||''; const text = `Olá, Jesa!%0A%0AQuero orçamento.%0A%0ANome: ${nome}%0AWhatsApp: ${wa}%0AE-mail: ${email}%0ATipo: ${tipo}%0AData: ${data}%0AMensagem: ${msg}`; return 'https://wa.me/?text=' + text; }
+    function buildMessage(){ const f = new FormData(form); const nome = encodeURIComponent(f.get('nome')||''); const wa = encodeURIComponent(f.get('whatsapp')||''); const email = encodeURIComponent(f.get('email')||''); const tipo = encodeURIComponent(f.get('tipo')||''); const data = encodeURIComponent(f.get('data')||''); const msg = encodeURIComponent(f.get('mensagem')||''); const text = `Olá, Jesa!%0A%0AQuero orçamento.%0A%0ANome: ${nome}%0AWhatsApp: ${wa}%0AE-mail: ${email}%0ATipo: ${tipo}%0AData: ${data}%0AMensagem: ${msg}`; return 'https://wa.me/553599180322?text=' + text; }
     form.addEventListener('submit', (e)=>{ e.preventDefault(); window.open(buildMessage(), '_blank', 'noopener'); });
     btnWhats.addEventListener('click', (e)=>{ e.preventDefault(); window.open(buildMessage(), '_blank', 'noopener'); });
     function resize(){ w = c.clientWidth; c.width = w; }
